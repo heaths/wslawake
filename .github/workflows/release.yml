@@ -76,5 +76,8 @@ jobs:
   brew:
     needs: release
     uses: ./.github/workflows/brew.yml
+    # A called workflow only gets the secrets its caller passes, even from the
+    # environment its job names. The repo has no repo-level secrets.
+    secrets: inherit
     with:
       tag: ${{ github.ref_name }}
